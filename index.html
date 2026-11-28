@@ -72,6 +72,7 @@ header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:co
 .nav-links{display:flex;gap:26px}
 .nav-links a{text-decoration:none;font-size:14px;color:var(--muted)}
 .nav-links a:hover{color:var(--fg)}
+@media (max-width:1120px){ .nav-links{gap:18px} }
 .nav .btn{padding:11px 16px;font-size:14px}
 .nav-call{display:none}
 @media (max-width:880px){ .nav-links{display:none} }
@@ -222,6 +223,53 @@ textarea{min-height:110px;resize:vertical}
 .svc article img{display:block;width:calc(100% + 56px);max-width:none;margin:-28px -28px 8px;aspect-ratio:16/9;object-fit:cover;height:auto}
 .svc article{overflow:hidden}
 
+/* about */
+.about-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,5vw,72px);align-items:center}
+@media (max-width:880px){ .about-grid{grid-template-columns:1fr} }
+.about-copy{display:grid;gap:20px;max-width:62ch}
+.about-copy h2{font-size:clamp(32px,4.4vw,54px)}
+.about-copy .lead{font-size:clamp(17px,1.6vw,20px);color:var(--fg)}
+.about-copy p{color:var(--muted)}
+.about-sign{display:flex;align-items:center;gap:16px;margin-top:8px;padding-top:20px;border-top:1px solid var(--line)}
+.about-sign b{font:400 26px/1.1 var(--display);color:var(--gold)}
+.about-sign span{font-size:14px;color:var(--muted)}
+.about-photo{margin:0;position:relative;isolation:isolate}
+.about-photo::before{content:"";position:absolute;inset:18px -18px -18px 18px;border:1px solid var(--gold);border-radius:var(--r);z-index:-1;opacity:.7}
+.about-photo img{display:block;width:100%;max-width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r)}
+.about-photo figcaption{position:absolute;left:-14px;bottom:28px;display:grid;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px 16px;box-shadow:0 14px 30px -12px rgba(0,0,0,.35)}
+.about-photo figcaption small{font:500 10.5px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.about-photo figcaption b{font:400 18px/1.2 var(--display)}
+@media (max-width:880px){ .about-photo{max-width:440px} .about-photo figcaption{left:12px} }
+.source{margin-top:clamp(56px,8vw,96px);display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.65fr);gap:clamp(24px,4vw,48px);padding:clamp(24px,4vw,44px);border:1px solid var(--line);border-radius:var(--r);background:radial-gradient(70% 90% at 0% 0%,color-mix(in srgb,var(--gold) 14%,transparent),transparent 70%),var(--surface)}
+@media (max-width:900px){ .source{grid-template-columns:1fr} }
+.source-head{display:grid;gap:14px;align-content:start}
+.source-head .globe{width:54px;height:54px;color:var(--gold)}
+.source-head h3{font-size:clamp(28px,3.4vw,40px)}
+.source-head p{color:var(--muted)}
+.source-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+@media (max-width:760px){ .source-list{grid-template-columns:1fr} }
+.source-item{display:grid;gap:10px;align-content:start;padding-top:18px;border-top:1px solid var(--gold)}
+.source-item small{font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.source-item h4{margin:0;font:400 22px/1.2 var(--display)}
+.source-item p{color:var(--muted);font-size:15px}
+.commit-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;margin:clamp(56px,8vw,96px) 0 28px}
+.commit-head h3{font-size:clamp(26px,3vw,36px)}
+.commit-head p{color:var(--muted);max-width:44ch}
+.commits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:960px){ .commits{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:580px){ .commits{grid-template-columns:1fr} }
+.commit{display:grid;gap:12px;align-content:start;padding:26px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);transition:border-color .3s,transform .4s cubic-bezier(.2,.7,.2,1)}
+.commit:hover{border-color:color-mix(in srgb,var(--gold) 60%,var(--line));transform:translateY(-4px)}
+.commit i{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid var(--gold);color:var(--gold)}
+.commit svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.commit h4{margin:0;font:400 22px/1.2 var(--display)}
+.commit p{color:var(--muted);font-size:15px}
+.about-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px;margin-top:40px;padding:clamp(22px,3vw,32px);border:1px solid var(--gold);border-radius:var(--r);background:radial-gradient(80% 120% at 100% 0%,color-mix(in srgb,var(--gold) 12%,transparent),transparent 70%),var(--surface)}
+.about-cta div{display:grid;gap:6px}
+.about-cta b{font:400 clamp(22px,2.6vw,30px)/1.15 var(--display)}
+.about-cta span{color:var(--muted);font-size:15px}
+.about-cta nav{display:flex;flex-wrap:wrap;gap:12px}
+
 /* contact */
 .contact{background:var(--surface);border-top:1px solid var(--line)}
 .contact-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:40px;align-items:start}
@@ -370,6 +418,7 @@ footer p{font-size:13px;color:var(--muted)}
       <a href="#inspiration">Inspiration</a>
       <a href="#estimate">Estimator</a>
       <a href="#process">How we work</a>
+      <a href="#about">About</a>
     </nav>
     <a class="btn btn-ghost nav-call" href="tel:+17863191149" aria-label="Call us">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>Call
@@ -616,6 +665,57 @@ footer p{font-size:13px;color:var(--muted)}
           <p>When the project is bigger than the floor, we take on the remodel around it.</p>
           <ul><li>Kitchens, bathrooms and full interiors</li><li>Offices, retail and rental units</li><li>Build · Remodel · Transform</li></ul>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="about-grid">
+        <div class="about-copy reveal">
+          <p class="eyebrow">About MIZ</p>
+          <h2>A Miami flooring company built on doing the job right.</h2>
+          <p class="lead">MIZ Management sells and installs LVT, SPC, porcelain and engineered wood for homes, condos, rentals and businesses across Miami, and we handle the remodeling around the floor. Through our connections with suppliers around the world, we bring you premium materials at the best prices.</p>
+          <p>A new floor is a big investment in your home or business. You should get more than a good product: a team that answers the phone, shows up when it promised, explains the options honestly and leaves your space cleaner than it found it. That is the standard we hold ourselves to on every job, large or small.</p>
+          <p>Our name is on every floor we install, so we stand behind the work long after the last plank is down.</p>
+          <div class="about-sign"><b>Build · Remodel · Transform</b><span>Residential &amp; commercial · Miami, FL</span></div>
+        </div>
+        <figure class="about-photo reveal">
+          <img src="install.jpg" alt="MIZ installer fitting a wood-look plank" loading="lazy" width="1100" height="734">
+          <figcaption><small>Our standard</small><b>Done right the first time</b></figcaption>
+        </figure>
+      </div>
+      <div class="source reveal">
+        <div class="source-head">
+          <svg class="globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19M12 2.5c2.6 2.6 4 6 4 9.5s-1.4 6.9-4 9.5c-2.6-2.6-4-6-4-9.5s1.4-6.9 4-9.5z"/></svg>
+          <p class="eyebrow">Global sourcing · Local service</p>
+          <h3>Connected worldwide, so you get more for your money.</h3>
+          <p>Our connections with manufacturers and suppliers around the world let us bring premium flooring to Miami at the best prices, without cutting corners on quality.</p>
+        </div>
+        <div class="source-list">
+          <div class="source-item"><small>Worldwide network</small><h4>Direct supplier connections</h4><p>We work with trusted manufacturers and suppliers across the globe for porcelain, engineered wood, LVT and SPC.</p></div>
+          <div class="source-item"><small>Best prices</small><h4>Fewer middlemen, better value</h4><p>Buying through our own network means we can pass the best prices on to you, on every project size.</p></div>
+          <div class="source-item"><small>Best results</small><h4>Only materials we trust</h4><p>We choose materials made to last in Miami's heat and humidity, and install them to get the best result on every floor.</p></div>
+        </div>
+      </div>
+      <div class="commit-head reveal">
+        <h3>Our commitments to you</h3>
+        <p>What you can count on when you hire MIZ, from the first call to the final walkthrough.</p>
+      </div>
+      <div class="commits">
+          <div class="commit reveal"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></i><h4>Clear, written quotes</h4><p>Materials, labor and prep listed line by line before any work starts, so the final bill matches what you approved.</p></div>
+          <div class="commit reveal"><i><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i><h4>On time, as promised</h4><p>We confirm your install date and arrive when we say. If anything changes, you hear it from us first.</p></div>
+          <div class="commit reveal"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></i><h4>Respect for your home</h4><p>We protect furniture, walls and doorways, keep the work area tidy and take the old flooring away when we leave.</p></div>
+          <div class="commit reveal"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18"/><path d="M5 20V9l7-5 7 5v11"/><path d="M9 14l2 2 4-4"/></svg></i><h4>Installed to standard</h4><p>We check every subfloor for level and moisture and follow the manufacturer’s installation guidelines, so your warranty stays protected.</p></div>
+          <div class="commit reveal"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></i><h4>One point of contact</h4><p>From the first visit to the final walkthrough, you have one person to call or text with questions.</p></div>
+          <div class="commit reveal"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></i><h4>Not done until you’re happy</h4><p>We walk the finished floor with you and take care of anything that isn’t right before we call the job complete.</p></div>
+      </div>
+      <div class="about-cta reveal">
+        <div><b>Questions before you decide? Talk to us directly.</b><span>We'll walk you through materials, timing and price, with no pressure.</span></div>
+        <nav aria-label="Contact MIZ">
+          <a class="btn btn-ghost" href="tel:+17863191149"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>(786) 319-1149</a>
+          <a class="btn btn-gold" href="#quote">Request a quote</a>
+        </nav>
       </div>
     </div>
   </section>
