@@ -355,6 +355,11 @@ footer p{font-size:13px;color:var(--muted)}
 .upload{display:grid;place-items:center;align-content:center;gap:6px;text-align:center;font:500 10.5px/1.2 var(--mono);letter-spacing:.04em;text-transform:uppercase;border-style:dashed}
 .upload svg{width:22px;height:22px}
 .upload img{position:absolute;inset:0}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg-btn{appearance:none;display:flex;align-items:center;justify-content:center;gap:10px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:var(--r);padding:13px 12px;font:500 15px/1.2 var(--body);cursor:pointer;transition:border-color .2s}
+.seg-btn svg{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;color:var(--gold)}
+.seg-btn:hover{border-color:var(--gold)}
+.seg-btn[aria-pressed="true"]{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
 .styles{display:flex;flex-wrap:wrap;gap:8px}
 .sw{appearance:none;display:inline-flex;align-items:center;gap:9px;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:7px 14px 7px 7px;font:500 13.5px/1 var(--body);cursor:pointer;transition:border-color .2s,transform .2s}
 .sw i{width:22px;height:22px;border-radius:50%;border:1px solid color-mix(in srgb,var(--fg) 18%,transparent);flex:none}
@@ -493,21 +498,31 @@ footer p{font-size:13px;color:var(--muted)}
       <div class="viz">
         <div class="panel viz-steps">
           <div class="vstep">
-            <h3><span>1</span>Your room</h3>
+            <h3><span>1</span>Type of space</h3>
+            <div class="seg" role="group" aria-label="Type of space">
+              <button class="seg-btn" type="button" data-space="residential" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg>Residential</button>
+              <button class="seg-btn" type="button" data-space="commercial" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5l8-3v19M12 21V9l8 3v9M2 21h20"/><path d="M7 8h2M7 12h2M7 16h2M15 14h2M15 17h2"/></svg>Commercial</button>
+            </div>
+          </div>
+          <div class="vstep">
+            <h3><span>2</span>Your room</h3>
             <div class="rooms" role="group" aria-label="Room photo">
               <label class="room upload" for="v-file" id="v-up">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3M12 4v11M7 9l5-5 5 5"/></svg>
                 <span>Upload<br>photo</span>
                 <img id="v-upimg" alt="" hidden>
               </label>
-              <button class="room" type="button" data-src="lvt.jpg" aria-pressed="true" aria-label="Sample: empty living room"><img src="lvt.jpg" alt="" width="1400" height="934"></button>
-              <button class="room" type="button" data-src="living.jpg" aria-pressed="false" aria-label="Sample: sunny open room"><img src="living.jpg" alt="" width="1100" height="734"></button>
-              <button class="room" type="button" data-src="i-marblekitchen.jpg" aria-pressed="false" aria-label="Sample: kitchen"><img src="i-marblekitchen.jpg" alt="" width="900" height="643"></button>
+              <button class="room" type="button" data-space="residential" data-src="lvt.jpg" aria-pressed="true" aria-label="Sample: empty living room"><img src="lvt.jpg" alt="" width="1400" height="934"></button>
+              <button class="room" type="button" data-space="residential" data-src="living.jpg" aria-pressed="false" aria-label="Sample: sunny open room"><img src="living.jpg" alt="" width="1100" height="734"></button>
+              <button class="room" type="button" data-space="residential" data-src="i-marblekitchen.jpg" aria-pressed="false" aria-label="Sample: kitchen"><img src="i-marblekitchen.jpg" alt="" width="900" height="643"></button>
+              <button class="room" type="button" data-space="commercial" data-src="lobby.jpg" aria-pressed="false" aria-label="Sample: hotel lobby" hidden><img src="lobby.jpg" alt="" width="1100" height="734" loading="lazy"></button>
+              <button class="room" type="button" data-space="commercial" data-src="i-office.jpg" aria-pressed="false" aria-label="Sample: office" hidden><img src="i-office.jpg" alt="" width="900" height="600" loading="lazy"></button>
+              <button class="room" type="button" data-space="commercial" data-src="i-salon.jpg" aria-pressed="false" aria-label="Sample: salon" hidden><img src="i-salon.jpg" alt="" width="900" height="600" loading="lazy"></button>
             </div>
             <input type="file" id="v-file" accept="image/jpeg,image/png,image/webp,image/heic" hidden>
           </div>
           <div class="vstep">
-            <h3><span>2</span>Floor</h3>
+            <h3><span>3</span>Floor</h3>
             <div class="chips" id="v-mats" role="group" aria-label="Floor material">
               <button class="chip" type="button" data-vmat="lvt" aria-pressed="false">LVT<small>Luxury vinyl tile</small></button>
               <button class="chip" type="button" data-vmat="spc" aria-pressed="false">SPC<small>Rigid core</small></button>
@@ -516,11 +531,11 @@ footer p{font-size:13px;color:var(--muted)}
             </div>
           </div>
           <div class="vstep">
-            <h3><span>3</span>Look</h3>
+            <h3><span>4</span>Look</h3>
             <div class="styles" id="v-styles" role="group" aria-label="Floor look"></div>
           </div>
           <button class="btn btn-gold viz-go" id="v-go" type="button"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>Visualize my floor</button>
-          <p class="viz-fine">AI previews are for inspiration. The real product's color and pattern can differ, so we always bring samples to your home.</p>
+          <p class="viz-fine">AI previews are for inspiration. The real product's color and pattern can differ, so we always bring samples to you.</p>
         </div>
         <div class="viz-out">
           <div class="compare" id="v-cmp" data-state="idle">
@@ -774,6 +789,7 @@ footer p{font-size:13px;color:var(--muted)}
   </div>
 </footer>
 
+
 <script>
 (function(){
 // ---------- materials ----------
@@ -872,7 +888,8 @@ const vmatBtns=[...document.querySelectorAll("[data-vmat]")],roomBtns=[...docume
 const cmp=$("v-cmp"),before=$("v-before"),after=$("v-after"),range=$("v-range"),stylesEl=$("v-styles");
 let vMat="porcelain",vStyle="marble",busy=false;
 const styleName=()=>STYLES[vMat].find(s=>s[0]===vStyle)[1];
-function caption(){$("v-caption").innerHTML=`<b>${MATS[vMat].name}</b> · ${styleName()}`}
+let vSpace="residential";
+function caption(){$("v-caption").innerHTML=`<b>${vSpace==="commercial"?"Commercial":"Residential"}</b> · <b>${MATS[vMat].name}</b> · ${styleName()}`}
 function renderStyles(){
   stylesEl.innerHTML=STYLES[vMat].map(([k,n,bg])=>`<button class="sw" type="button" data-style="${k}" aria-pressed="${k===vStyle}"><i style="background:${bg}"></i>${n}</button>`).join("");
   stylesEl.querySelectorAll(".sw").forEach(b=>b.addEventListener("click",()=>{vStyle=b.dataset.style;renderStyles();caption()}));
@@ -892,6 +909,15 @@ function selectRoom(btn,src){
   before.src=src;resetCompare();$("v-msg").hidden=true;
 }
 roomBtns.forEach(b=>b.addEventListener("click",()=>selectRoom(b,b.dataset.src)));
+const spaceBtns=[...document.querySelectorAll("[data-space].seg-btn")];
+function pickSpace(sp){
+  vSpace=sp;spaceBtns.forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.space===sp)));
+  roomBtns.forEach(b=>{b.hidden=b.dataset.space!==sp});
+  const onSample=roomBtns.some(b=>b.getAttribute("aria-pressed")==="true");
+  if(onSample){const first=roomBtns.find(b=>b.dataset.space===sp);selectRoom(first,first.dataset.src)}
+  caption();
+}
+spaceBtns.forEach(b=>b.addEventListener("click",()=>pickSpace(b.dataset.space)));
 $("v-file").addEventListener("change",e=>{
   const f=e.target.files&&e.target.files[0];if(!f)return;
   if(!/^image\//.test(f.type)){showMsg("That file isn't a photo. Choose a JPG, PNG or HEIC image.");return}
@@ -929,7 +955,7 @@ $("v-go").addEventListener("click",async()=>{
   const tick=setInterval(()=>{i=Math.min(i+1,STEPS.length-1);$("v-status").textContent=STEPS[i]},2600);
   try{
     const image=await roomAsJpeg();
-    const r=await fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({image,mime:"image/jpeg",material:vMat,style:vStyle})});
+    const r=await fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({image,mime:"image/jpeg",material:vMat,style:vStyle,space:vSpace})});
     let data=null;try{data=await r.json()}catch(e){}
     if(!r.ok||!data||!data.image){
       const err=new Error(data&&data.error?data.error:"offline");err.offline=!data;throw err;
@@ -946,6 +972,7 @@ $("v-go").addEventListener("click",async()=>{
 });
 $("v-quote").addEventListener("click",()=>{
   const map={lvt:"LVT",spc:"SPC",porcelain:"Porcelain tile",wood:"Engineered wood"};$("q-mat").value=map[vMat];
+  $("q-type").value=vSpace==="commercial"?"Business / commercial":"Home";
   const msg=$("q-msg");if(!msg.value)msg.value=`I tried ${MATS[vMat].name} (${styleName()}) in the visualizer and would like a quote.`;
 });
 
