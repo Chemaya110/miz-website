@@ -39,9 +39,15 @@ const STYLES = {
   },
 };
 
-function buildPrompt(floor) {
+const SPACES = {
+  residential: "This is a home interior.",
+  commercial: "This is a commercial space such as an office, lobby, store, salon or restaurant. Use a commercial-grade version of this floor suited to heavy foot traffic, and keep all desks, counters, displays, signage and fixtures unchanged.",
+};
+
+function buildPrompt(floor, space) {
   return [
     "Edit this photo of a room. Replace ONLY the floor surface with: " + floor + ".",
+    SPACES[space] || SPACES.residential,
     "Keep everything else exactly the same: walls, ceiling, furniture, rugs, windows, doors, decor, lighting, camera angle and framing.",
     "The new floor must follow the room's perspective and vanishing lines, meet the baseboards cleanly, pass naturally under furniture edges,",
     "and show realistic shadows and reflections that match the existing light.",
@@ -85,7 +91,7 @@ module.exports = async function handler(req, res) {
 
   let body = req.body;
   if (typeof body === "string") { try { body = JSON.parse(body); } catch { body = null; } }
-  const { image, mime = "image/jpeg", material, style } = body || {};
+  const { image, mime = "image/jpeg", material, style, space = "residential" } = body || {};
   const floor = STYLES[material] && STYLES[material][style];
   if (!floor) return res.status(400).json({ error: "Pick a floor and a look, then try again." });
   if (!MIMES.includes(mime)) return res.status(400).json({ error: "Upload a JPG, PNG or WebP photo." });
@@ -94,7 +100,7 @@ module.exports = async function handler(req, res) {
   }
 
   const payload = {
-    contents: [{ parts: [{ text: buildPrompt(floor) }, { inline_data: { mime_type: mime, data: image } }] }],
+    contents: [{ parts: [{ text: buildPrompt(floor, space) }, { inline_data: { mime_type: mime, data: image } }] }],
     generationConfig: { responseModalities: ["TEXT", "IMAGE"] },
   };
 
